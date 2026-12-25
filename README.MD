@@ -51,8 +51,8 @@ npm run dev
 - **Client:** `VITE_API_URL`
 
 ## Deployed URLs
-- **React Client:** TODO-CLIENT-URL.onrender.com
-- **Express API Base URL:** TODO-API-URL.onrender.com/api
+- **React Client:** https://book-project2-1.onrender.com
+- **Express API Base URL:** https://book-project2-tfti.onrender.com/api
 
 ## Group Members & Contributions
 - **مراد شهاب محمد الزيود - 2241528:** Backend & Database — Book schema, CRUD routes, MongoDB Atlas, server-side ownership checks.
