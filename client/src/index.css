@@ -1,0 +1,458 @@
+:root {
+  --top-black: #0b0b0c;
+  --bottom-marked: #3a3a3d;
+  --accent-coral: #e85a4f;
+  --accent-coral-hover: #d4473c;
+  --ink-light: #f5f5f5;
+  --ink-soft: #c9c9ce;
+  --line-subtle: rgba(245, 245, 245, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink-light);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background: linear-gradient(
+    180deg,
+    var(--top-black) 0%,
+    var(--top-black) 48%,
+    var(--bottom-marked) 48%,
+    var(--bottom-marked) 100%
+  );
+  min-height: 100vh;
+}
+
+/* شريط التنقل العلوي */
+header,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background-color: var(--top-black);
+  border-bottom: 2px solid var(--accent-coral);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+/* شكل أزرار التنقل العلوية */
+header button,
+header a,
+nav button,
+nav a {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: fit-content;
+  background-color: var(--bottom-marked);
+  color: var(--ink-light);
+  border: 1px solid rgba(245, 245, 245, 0.16);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+header button:hover,
+header a:hover,
+nav button:hover,
+nav a:hover {
+  background-color: rgba(232, 90, 79, 0.18);
+  border-color: var(--accent-coral);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(232, 90, 79, 0.22);
+}
+
+header button.active,
+header a.active,
+header button[aria-current="page"],
+nav button.active,
+nav a.active,
+nav button[aria-current="page"] {
+  background-color: var(--accent-coral);
+  border-color: var(--accent-coral);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(232, 90, 79, 0.38);
+}
+
+header button:active,
+header a:active,
+nav button:active,
+nav a:active {
+  transform: translateY(0);
+}
+
+/* الحاوية الرئيسية */
+main,
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 32px 20px 68px;
+}
+
+/* شريط البحث والترتيب */
+.controls,
+.toolbar,
+.search-sort,
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background-color: var(--top-black);
+  border: 1px solid var(--line-subtle);
+  border-left: 4px solid var(--accent-coral);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* حقل البحث بشكل أنيق وأيقونة بحث */
+input[type="search"],
+input[placeholder*="ابحث" i],
+input[placeholder*="بحث" i],
+input[placeholder*="search" i],
+.search-input {
+  flex: 1 1 260px;
+  margin: 0;
+  padding: 11px 16px 11px 40px;
+  background-color: var(--bottom-marked);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23e85a4f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 13px center;
+  color: var(--ink-light);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input[type="search"]::placeholder,
+input[placeholder*="ابحث" i]::placeholder,
+input[placeholder*="بحث" i]::placeholder,
+input[placeholder*="search" i]::placeholder,
+.search-input::placeholder {
+  color: var(--ink-soft);
+}
+
+input[type="search"]:focus,
+input[placeholder*="ابحث" i]:focus,
+input[placeholder*="بحث" i]:focus,
+input[placeholder*="search" i]:focus,
+.search-input:focus {
+  border-color: var(--accent-coral);
+  background-color: var(--top-black);
+  box-shadow: 0 0 0 3px rgba(232, 90, 79, 0.24);
+}
+
+/* قائمة الترتيب */
+select,
+.sort-select {
+  min-width: 195px;
+  margin: 0;
+  padding: 11px 38px 11px 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bottom-marked);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  color: var(--ink-light);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+select:hover,
+.sort-select:hover {
+  border-color: var(--accent-coral);
+}
+
+select:focus,
+.sort-select:focus {
+  border-color: var(--accent-coral);
+  background-color: var(--top-black);
+  box-shadow: 0 0 0 3px rgba(232, 90, 79, 0.24);
+}
+
+/* أزرار عامة مميزة */
+button,
+.btn,
+.btn-primary {
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+main button,
+.container button,
+.book-card button,
+.card button,
+form button,
+.btn,
+.btn-primary {
+  background-color: var(--accent-coral);
+  color: var(--ink-light);
+  border: 1px solid var(--accent-coral);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 12px rgba(232, 90, 79, 0.25);
+}
+
+main button:hover,
+.container button:hover,
+.book-card button:hover,
+.card button:hover,
+form button:hover,
+.btn:hover,
+.btn-primary:hover {
+  background-color: var(--accent-coral-hover);
+  border-color: var(--accent-coral-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(232, 90, 79, 0.38);
+}
+
+main button:active,
+.container button:active,
+.book-card button:active,
+.card button:active,
+form button:active,
+.btn:active,
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* شبكة الكتب فوق رفوف متصلة تلقائية */
+.books-grid,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  align-items: end;
+  gap: 52px 22px;
+}
+
+.book-card,
+.card {
+  position: relative;
+  background-color: var(--top-black);
+  color: var(--ink-light);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px 8px 3px 3px;
+  padding: 12px 12px 16px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* لوح الرف المتصل أسفل الكتب */
+.book-card::after,
+.card::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: -20px;
+  height: 15px;
+  background-color: var(--bottom-marked);
+  border-top: 2px solid var(--accent-coral);
+  pointer-events: none;
+}
+
+.book-card:hover,
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-coral);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.48);
+}
+
+.book-card img,
+.card img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* النماذج وحقول الإدخال العادية */
+form,
+.about-box {
+  background-color: var(--top-black);
+  color: var(--ink-light);
+  border: 1px solid var(--line-subtle);
+  border-top: 3px solid var(--accent-coral);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+input:not([type="search"]):not(.search-input),
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  background-color: var(--bottom-marked);
+  color: var(--ink-light);
+  border: 1px solid var(--line-subtle);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:not([type="search"]):not(.search-input):focus,
+textarea:focus {
+  border-color: var(--accent-coral);
+  box-shadow: 0 0 0 3px rgba(232, 90, 79, 0.2);
+}
+
+@media (max-width: 600px) {
+  .books-grid,
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 44px 0;
+  }
+}
+/* ================================
+   Responsive & Polish Enhancements
+   ================================ */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  min-height: 38px;
+  box-sizing: border-box;
+}
+
+/* شاشات تابلت / لابتوب صغير */
+@media (max-width: 1024px) {
+  main,
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+/* ================================
+   Responsive & Polish Enhancements
+   ================================ */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  min-height: 38px;
+  box-sizing: border-box;
+}
+
+/* شاشات تابلت / لابتوب صغير */
+@media (max-width: 1024px) {
+  main,
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* شاشات تابلت */
+@media (max-width: 768px) {
+  header,
+  nav {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* شاشات موبايل كبيرة */
+@media (max-width: 600px) {
+  header,
+  nav {
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 10px !important;
+  }
+
+  header a,
+  header button {
+    width: 90%;
+    text-align: center;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* شاشات موبايل صغيرة */
+@media (max-width: 480px) {
+  .books-grid,
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    width: 100% !important;
+    font-size: 14px !important;
+  }
+
+  h2 {
+    font-size: 1.1rem !important;
+  }
+}

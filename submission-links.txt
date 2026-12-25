@@ -1,0 +1,11 @@
+Project Title: Books Library
+
+Students:
+- أسامة موسى أحمد المحيسن - 2241599
+- محمد طارق فوزي القيسي - 2439161
+- مراد شهاب محمد الزيود - 2241528
+
+GitHub Repository URL: TODO-GITHUB-URL
+Repository Commit Hash: TODO-COMMIT-HASH
+Deployed React Client URL: TODO-CLIENT-URL
+Deployed API Base URL: TODO-API-URL/api
